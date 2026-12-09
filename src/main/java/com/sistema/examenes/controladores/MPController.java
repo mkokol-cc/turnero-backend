@@ -32,7 +32,7 @@ public class MPController {
 	
 	@GetMapping(value="/payment")
 	public Preference cobrar() throws MPException, MPApiException {
-		MercadoPagoConfig.setAccessToken("TEST-7405079288753970-041215-b9acfd241ad71407ba522bda572489f1-554532024");
+		MercadoPagoConfig.setAccessToken(System.getenv().getOrDefault("MP_ACCESS_TOKEN", "TEST-REPLACE_ME"));
 		
 		PreferenceItemRequest itemRequest =
 			       PreferenceItemRequest.builder()

@@ -27,7 +27,8 @@ public class SistemaExamenesBackendApplication implements CommandLineRunner {
         String password = "postgres";
         tenantService.changeTenant(url, username, password);
         */
-		MercadoPago.SDK.setAccessToken("TEST-7405079288753970-041215-b9acfd241ad71407ba522bda572489f1-554532024");
+		String mpToken = System.getenv().getOrDefault("MP_ACCESS_TOKEN", "TEST-REPLACE_ME");
+		MercadoPago.SDK.setAccessToken(mpToken);
 	}
 	
 	
